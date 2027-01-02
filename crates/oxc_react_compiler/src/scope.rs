@@ -516,7 +516,7 @@ impl<'s> ScopeResolver<'s> {
         symbol_id: SymbolId,
         allocator: &'a Allocator,
     ) -> Option<ImportBindingData<'a>> {
-        let decl_node = self.nodes.get_node(self.scoping.symbol_declaration(symbol_id));
+        let decl_node = self.nodes.get_node(self.value_declaration(symbol_id));
         match decl_node.kind() {
             AstKind::ImportDefaultSpecifier(_) => {
                 let import_decl = self.find_import_declaration(decl_node.id())?;
